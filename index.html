@@ -2,1258 +2,1049 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>계절생존템 | @season_survival</title>
-  <meta name="description" content="광고성 극찬 말고 단점부터 깝니다. 직접 따져본 계절·자취·살림 핫딜템 모음" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            canvas: '#F6F6F4',
-            surface: '#FFFFFF',
-            borderLine: '#EAEAE6',
-            charcoal: '#1C1917',
-            terracotta: '#C2593F',
-            dealRed: '#E11D48',
-            toss: '#0064FF'
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>silsok.memo | 실속살림메모</title>
+  <meta name="description" content="실속살림메모(@silsok.memo) · 광고 느낌 없이 2040을 위해 깐깐하게 비교한 실속 살림 큐레이션 메모장" />
+  <meta property="og:title" content="silsok.memo | 실속살림메모" />
+  <meta property="og:description" content="단점부터 꼼꼼하게 비교하는 실속 살림 메모장 (@silsok.memo)" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D5A43'/%3E%3Crect x='15' y='12' width='34' height='42' rx='6' fill='%23F5EFE6'/%3E%3Cpath d='M21 10v6M32 10v6M43 10v6' stroke='%23E07A5F' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='27' r='2.2' fill='%232D5A43'/%3E%3Ccircle cx='38' cy='27' r='2.2' fill='%232D5A43'/%3E%3Cpath d='M28 32c2 2.2 6 2.2 8 0' fill='none' stroke='%232D5A43' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18 37h28v13a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37z' fill='%23E07A5F'/%3E%3Crect x='26' y='42' width='12' height='7' rx='2' fill='%23F5EFE6' opacity='0.9'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: #F6F6F4;
-      color: #1C1917;
-      -webkit-font-smoothing: antialiased;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --primary: #2D5A43;
+      --primary-dark: #214432;
+      --primary-soft: #E8F0EC;
+      --bg: #F5EFE6;
+      --surface: #FFFDF9;
+      --surface-muted: #EFE7DA;
+      --accent: #E07A5F;
+      --accent-dark: #C86449;
+      --accent-soft: #FBECE7;
+      --text: #1F2A24;
+      --text-sub: #5A6860;
+      --border: #E4DACB;
+      --shadow-sm: 0 2px 8px rgba(45, 90, 67, 0.06);
+      --shadow-md: 0 8px 24px rgba(45, 90, 67, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* 관리자 배너 (?admin=1) */
+    .admin-banner {
+      display: none;
+      background: var(--primary-dark);
+      color: #F5EFE6;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .admin-banner.show { display: block; }
+    .admin-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .admin-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #F4C430;
+      display: inline-block;
+    }
+    .status-dot.ok { background: #52D18A; }
+    .status-dot.err { background: #FF6B6B; }
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-btn {
+      background: rgba(245, 239, 230, 0.14);
+      color: #F5EFE6;
+      border: 1px solid rgba(245, 239, 230, 0.28);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .admin-btn:hover { background: rgba(245, 239, 230, 0.24); }
+
+    /* 레이아웃 컨테이너 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* 브랜드 헤더 */
+    .brand-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .brand-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-handle-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .brand-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .threads-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #FFFDF9;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .threads-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* 검색 및 필터 컨트롤 */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-sort-row {
+      display: flex;
+      gap: 8px;
+    }
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 36px 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 16px;
+      cursor: pointer;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+    .search-clear.show { display: block; }
+    .sort-select {
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 카테고리 칩 */
+    .category-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
-    .line-clamp-2 {
+    .category-bar::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    /* 안내 바 */
+    .info-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .info-strip strong { color: var(--primary); }
+
+    /* 2열(모바일) / 3~4열(데스크톱) 카드 그리드 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (min-width: 920px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-num {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(45, 90, 67, 0.92);
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      line-height: 1.35;
     }
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .card-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-top: 2px;
     }
-    .card-enter {
-      animation: fadeUp 0.24s ease-out both;
+    .card-memo {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: auto;
     }
-    @keyframes sheetUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+
+    /* 빈 상태 / 로딩 */
+    .state-box {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-sub);
     }
-    .sheet-enter {
-      animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .state-box h3 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .reset-btn {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #FFFDF9;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 상세 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 36, 30, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--primary);
+      color: #FFFDF9;
+    }
+    .modal-head-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #FFFDF9;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .modal-img {
+      width: 92px;
+      height: 92px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--surface-muted);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .modal-meta-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .modal-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 3px 0;
+    }
+    .modal-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .memo-block {
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .memo-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pros-box {
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .cons-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 122, 95, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .cons-box .memo-label { color: var(--accent-dark); }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .buy-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-buy {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .btn-buy:hover { opacity: 0.92; }
+    .btn-coupang {
+      background: var(--primary);
+      color: #FFFDF9;
+    }
+    .btn-toss {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+    .btn-copy {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 푸터 */
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary-dark);
+      color: #FFFDF9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="min-h-screen bg-canvas flex justify-center sm:py-6 sm:px-4">
+<body>
 
-  <!-- 메인 반응형 컨테이너 (모바일 풀폭 2열 / 태블릿·PC 확장 3~4열) -->
-  <main class="w-full max-w-[920px] bg-canvas sm:bg-surface sm:rounded-[28px] sm:border sm:border-borderLine sm:shadow-[0_12px_36px_rgba(28,25,23,0.06)] min-h-screen sm:min-h-[820px] flex flex-col relative">
-
-    <!-- 관리자 진단 배너 (?admin=1 접속 시 동적 생성) -->
-    <div id="admin-mount"></div>
-
-    <!-- 1. 브랜드 프로필 헤더 -->
-    <header class="px-4 sm:px-6 pt-5 pb-4 bg-surface border-b border-borderLine sm:rounded-t-[28px]">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-charcoal flex items-center justify-center shadow-sm relative shrink-0">
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-            </svg>
-            <span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-terracotta border-2 border-surface"></span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-[18px] font-extrabold tracking-tight text-charcoal">계절생존템</h1>
-              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-terracotta/15 text-terracotta">
-                <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                </svg>
-              </span>
-            </div>
-            <p class="text-[12.5px] font-medium text-stone-500">@season_survival · 단점부터 까는 살림 큐레이션</p>
-          </div>
-        </div>
-
-        <a
-          href="https://www.threads.net/@season_survival"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200/80 active:scale-[0.98] text-charcoal text-[12px] font-bold transition"
-        >
-          <span>Threads</span>
-          <svg class="w-3 h-3 text-stone-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-          </svg>
-        </a>
+  <!-- 관리자 상태 배너 (?admin=1) -->
+  <div id="adminBanner" class="admin-banner">
+    <div class="admin-inner">
+      <div class="admin-status">
+        <span id="adminDot" class="status-dot"></span>
+        <span id="adminText">구글 시트 연동 확인 중...</span>
       </div>
+      <div class="admin-actions">
+        <a class="admin-btn" href="https://docs.google.com/spreadsheets/d/1CJ0vRIuFdTDx3_67S-kxtkyn8QlyhNkVM3O39sq8SaI/edit" target="_blank" rel="noopener">시트 열기</a>
+        <button class="admin-btn" id="adminReloadBtn" type="button">새로고침</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 브랜드 헤더 -->
+    <header class="brand-header">
+      <div class="brand-profile">
+        <div class="brand-avatar" aria-label="실속살림메모 캐릭터 로고">
+          <!-- 직접 만든 프로필 이미지가 있다면 아래 SVG 대신 <img src="./profile.png" alt="실속살림메모"> 로 교체하세요 -->
+          <svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="10" width="36" height="44" rx="7" fill="#F5EFE6" />
+            <path d="M21 8v6M32 8v6M43 8v6" stroke="#E07A5F" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="25.5" cy="25.5" r="2.3" fill="#2D5A43" />
+            <circle cx="38.5" cy="25.5" r="2.3" fill="#2D5A43" />
+            <path d="M28 30.5c2 2.2 6 2.2 8 0" fill="none" stroke="#2D5A43" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M17 36h30v14a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V36z" fill="#E07A5F" />
+            <path d="M23 36v-4M41 36v-4" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="25" y="42" width="14" height="7" rx="2" fill="#F5EFE6" opacity="0.92" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-name">실속살림메모</h1>
+            <span class="brand-handle-pill">silsok.memo</span>
+          </div>
+          <p class="brand-desc">@silsok.memo · 광고 없이 깐깐하게 비교한 실속 살림 메모장</p>
+        </div>
+      </div>
+      <a class="threads-btn" href="https://www.threads.net/@silsok.memo" target="_blank" rel="noopener">
+        Threads 팔로우
+      </a>
     </header>
 
-    <!-- 2. 상단 고정 검색 & 쇼핑몰/카테고리 필터 (지름알림 스타일) -->
-    <section class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md px-4 sm:px-6 pt-3 pb-2.5 border-b border-borderLine">
-      <!-- 검색바 -->
-      <div class="relative">
-        <span class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-stone-400">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </span>
-        <input
-          id="search-input"
-          type="text"
-          placeholder="#번호 또는 상품명 검색 (예: 19, 휴지통, 가습기)"
-          class="w-full pl-9 pr-9 py-2.5 bg-canvas border border-borderLine rounded-xl text-[13.5px] text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-charcoal focus:bg-surface transition"
-        />
-        <button
-          id="search-clear"
-          type="button"
-          aria-label="검색어 지우기"
-          class="hidden absolute inset-y-0 right-2.5 px-1.5 flex items-center text-stone-400 hover:text-charcoal"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+    <!-- 검색 & 정렬 & 카테고리 -->
+    <section class="controls">
+      <div class="search-sort-row">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="번호(01~20), 상품명, 키워드로 찾아보세요" autocomplete="off" />
+          <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+          <option value="latest">최신순</option>
+          <option value="num">번호순</option>
+          <option value="priceAsc">낮은 가격순</option>
+        </select>
       </div>
-
-      <!-- 쇼핑몰 필터 + 정렬 -->
-      <div class="mt-2.5 flex items-center justify-between gap-2">
-        <div id="mall-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-
-        <button
-          id="sort-btn"
-          type="button"
-          class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-canvas hover:bg-stone-200/70 text-stone-600 text-[12px] font-semibold transition"
-        >
-          <span id="sort-label">최신순</span>
-          <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- 카테고리 필터 칩 -->
-      <div id="category-bar" class="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <div id="categoryBar" class="category-bar"></div>
     </section>
 
-    <!-- 3. 상품 카드 그리드 영역 -->
-    <section class="flex-1 px-4 sm:px-6 pt-3.5 pb-6">
-      <!-- 상단 카운트 & 가격 안내 -->
-      <div class="flex items-center justify-between text-[11.5px] text-stone-400 mb-3 px-0.5">
-        <span id="result-count" class="font-semibold text-stone-500">불러오는 중...</span>
-        <span>카드를 누르면 단점·한줄평을 볼 수 있어요</span>
-      </div>
+    <div class="info-strip">
+      <span id="countText">불러오는 중...</span>
+      <span>카드를 누르면 장점·아쉬운점을 볼 수 있어요</span>
+    </div>
 
-      <!-- 초기 로딩 스켈레톤 (2열 그리드) -->
-      <div id="loading-box" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-surface rounded-2xl overflow-hidden border border-borderLine animate-pulse">
-          <div class="aspect-square bg-stone-200"></div>
-          <div class="p-3 space-y-2">
-            <div class="h-3.5 bg-stone-200 rounded w-11/12"></div>
-            <div class="h-3 bg-stone-100 rounded w-2/3"></div>
-            <div class="h-4 bg-stone-200 rounded w-1/2 mt-2"></div>
-          </div>
-        </div>
-        <div class="bg-surface rounded-2xl overflow-hidden border border-borderLine animate-pulse">
-          <div class="aspect-square bg-stone-200"></div>
-          <div class="p-3 space-y-2">
-            <div class="h-3.5 bg-stone-200 rounded w-10/12"></div>
-            <div class="h-3 bg-stone-100 rounded w-1/2"></div>
-            <div class="h-4 bg-stone-200 rounded w-2/5 mt-2"></div>
-          </div>
-        </div>
-        <div class="bg-surface rounded-2xl overflow-hidden border border-borderLine animate-pulse">
-          <div class="aspect-square bg-stone-200"></div>
-          <div class="p-3 space-y-2">
-            <div class="h-3.5 bg-stone-200 rounded w-full"></div>
-            <div class="h-3 bg-stone-100 rounded w-1/2"></div>
-            <div class="h-4 bg-stone-200 rounded w-1/2 mt-2"></div>
-          </div>
-        </div>
-        <div class="bg-surface rounded-2xl overflow-hidden border border-borderLine animate-pulse">
-          <div class="aspect-square bg-stone-200"></div>
-          <div class="p-3 space-y-2">
-            <div class="h-3.5 bg-stone-200 rounded w-9/12"></div>
-            <div class="h-3 bg-stone-100 rounded w-2/3"></div>
-            <div class="h-4 bg-stone-200 rounded w-2/5 mt-2"></div>
-          </div>
-        </div>
-      </div>
+    <!-- 상품 그리드 -->
+    <main id="productGrid" class="product-grid"></main>
+    <div id="stateBox" class="state-box" style="display:none;"></div>
 
-      <!-- 실제 상품 카드 그리드 -->
-      <div id="product-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-4 sm:gap-x-4 sm:gap-y-5"></div>
-
-      <!-- 검색 결과 없음 안내 -->
-      <div id="empty-box" class="hidden bg-surface border border-borderLine rounded-2xl py-14 px-5 text-center">
-        <p class="text-[14.5px] font-bold text-charcoal">일치하는 상품이 없습니다</p>
-        <p class="text-[12.5px] text-stone-500 mt-1">번호(01~20)나 다른 키워드로 다시 찾아보세요.</p>
-        <button
-          id="reset-filter-btn"
-          type="button"
-          class="mt-4 px-4 py-2 rounded-xl bg-charcoal text-white text-[12.5px] font-semibold hover:bg-stone-800 transition"
-        >
-          전체 목록 보기
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. 푸터 -->
-    <footer class="mt-auto px-4 sm:px-6 pt-2 pb-8">
-      <div class="bg-surface sm:bg-canvas border border-borderLine rounded-2xl px-4 py-3.5 text-center space-y-1">
-        <p class="text-[11px] text-stone-500 leading-relaxed">
-          표기 가격은 등록 시점 기준이며 판매처 정책에 따라 실시간으로 변동될 수 있습니다.
-        </p>
-        <p class="text-[11px] text-stone-400 leading-relaxed">
-          일부 링크는 쿠팡 파트너스·토스쇼핑 제휴 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.
-        </p>
-      </div>
-      <div class="mt-3.5 text-center">
-        <a
-          href="https://www.threads.net/@season_survival"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[11.5px] font-medium text-stone-400 hover:text-stone-600 transition"
-        >
-          @season_survival
-        </a>
-      </div>
+    <!-- 푸터 -->
+    <footer class="footer">
+      <p>표기 가격은 등록 시점 기준이며 판매처 정책에 따라 실시간으로 변동될 수 있습니다.</p>
+      <p>일부 링크는 쿠팡 파트너스·토스쇼핑 제휴 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p style="margin-top:6px;">
+        <a href="https://www.threads.net/@silsok.memo" target="_blank" rel="noopener">@silsok.memo</a> · 실속살림메모
+      </p>
     </footer>
-  </main>
+  </div>
 
-  <!-- 상세 보기 바텀시트 / 모달 -->
-  <div
-    id="detail-modal"
-    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] sm:p-4"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div
-      id="detail-panel"
-      class="sheet-enter w-full sm:max-w-[460px] max-h-[88vh] bg-surface rounded-t-[26px] sm:rounded-[26px] shadow-2xl flex flex-col overflow-hidden"
-    >
-      <!-- 모바일 드래그 핸들 -->
-      <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
-        <div class="w-10 h-1 rounded-full bg-stone-300"></div>
+  <!-- 상품 상세 모달 -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="modalHeadTitle" class="modal-head-title">실속살림메모 상세 비교</span>
+        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">×</button>
       </div>
-
-      <!-- 모달 상단 바 -->
-      <div class="px-5 pt-2 sm:pt-4 pb-3 border-b border-borderLine flex items-center justify-between gap-2 shrink-0">
-        <div id="modal-badges" class="flex items-center gap-1.5 flex-wrap"></div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button
-            id="modal-copy-btn"
-            type="button"
-            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-stone-500 hover:text-charcoal hover:bg-stone-100 transition"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span>복사</span>
-          </button>
-          <button
-            id="modal-close-btn"
-            type="button"
-            aria-label="닫기"
-            class="p-1.5 rounded-full text-stone-400 hover:text-charcoal hover:bg-stone-100 transition"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 모달 스크롤 본문 -->
-      <div id="modal-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
-
-      <!-- 모달 하단 고정 구매 버튼 -->
-      <div id="modal-actions" class="px-5 pt-3 pb-5 sm:pb-4 border-t border-borderLine bg-surface shrink-0"></div>
+      <div id="modalContent" class="modal-content"></div>
+      <div id="modalActions" class="modal-actions"></div>
     </div>
   </div>
 
-  <!-- 하단 토스트 알림 -->
-  <div
-    id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-200 translate-y-2"
-  >
-    <div id="toast-text" class="px-4 py-2.5 rounded-full bg-charcoal text-white text-[12.5px] font-semibold shadow-lg whitespace-nowrap">
-      링크가 복사되었습니다
-    </div>
-  </div>
+  <div id="toast" class="toast">링크가 복사되었습니다</div>
 
   <script>
-    (function () {
-      var SHEET_ID = '1CJ0vRIuFdTDx3_67S-kxtkyn8QlyhNkVM3O39sq8SaI';
-      var SHEET_NAME = '상품목록';
+    const SHEET_ID = "1CJ0vRIuFdTDx3_67S-kxtkyn8QlyhNkVM3O39sq8SaI";
+    const SHEET_NAME = "상품목록";
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-      var FALLBACK_ITEMS = [
-        {
-          number: '19',
-          category: '디지털·모바일',
-          title: '스마텍 고속 무선 충전 미니 맥세이프 보조배터리, 10000mAh',
-          summary: '10000mAh 대용량에 스트랩 케이블까지 붙어 있어서 선 따로 안 챙겨도 되는 미니 맥세이프',
-          pros: '10000mAh 넉넉한 용량, 일체형 스트랩 케이블 내장, 컴팩트한 사이즈',
-          cons: '고속 무선 충전 특성상 충전 중 발열이 느껴질 수 있음',
-          coupangUrl: '',
-          tossUrl: 'https://toss.shopping/_m/B3DjfXB1',
-          imageUrl: '',
-          price: '18,810원',
-          badge: '토스특가',
-          date: '2026-12-25'
-        },
-        {
-          number: '01',
-          category: '겨울가전',
-          title: '쿠쿠 스테인리스 아이편한 초음파 가습기 S',
-          summary: '가열식 전기세는 부담스럽고 플라스틱 물때는 찝찝할 때 제일 무난한 타협점',
-          pros: '분리형 통스텐 수조라 냄비처럼 1분 설거지·열탕 소독 가능, 저소음·저전력',
-          cons: '초음파식이라 최대로 오래 틀면 주변 바닥이 살짝 축축해질 수 있음',
-          coupangUrl: 'https://link.coupang.com/a/jvcAlxvKJp',
-          tossUrl: '',
-          imageUrl: '',
-          price: '최저가 확인',
-          badge: '겨울추천',
-          date: '2026-12-15'
-        }
-      ];
+    const params = new URLSearchParams(window.location.search);
+    const isAdmin = params.get("admin") === "1";
 
-      var state = {
-        items: [],
-        selectedMall: '전체',
-        selectedCategory: '전체',
-        sortOrder: 'latest', // 'latest' | 'number'
-        query: '',
-        isLive: false,
-        statusNote: '',
-        activeItem: null
-      };
+    let allProducts = [];
+    let activeCategory = "전체";
+    let searchQuery = "";
+    let sortBy = "latest";
 
-      var isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+    const els = {
+      adminBanner: document.getElementById("adminBanner"),
+      adminDot: document.getElementById("adminDot"),
+      adminText: document.getElementById("adminText"),
+      adminReloadBtn: document.getElementById("adminReloadBtn"),
+      searchInput: document.getElementById("searchInput"),
+      searchClear: document.getElementById("searchClear"),
+      sortSelect: document.getElementById("sortSelect"),
+      categoryBar: document.getElementById("categoryBar"),
+      countText: document.getElementById("countText"),
+      productGrid: document.getElementById("productGrid"),
+      stateBox: document.getElementById("stateBox"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalHeadTitle: document.getElementById("modalHeadTitle"),
+      modalContent: document.getElementById("modalContent"),
+      modalActions: document.getElementById("modalActions"),
+      modalClose: document.getElementById("modalClose"),
+      toast: document.getElementById("toast")
+    };
 
-      function normalizeNumber(raw, fallbackIdx) {
-        var cleaned = String(raw || '').replace(/^#/, '').trim();
-        if (!cleaned) {
-          return String(fallbackIdx + 1).padStart(2, '0');
-        }
-        if (/^\d+$/.test(cleaned) && cleaned.length === 1) {
-          return '0' + cleaned;
-        }
-        return cleaned;
-      }
+    if (isAdmin) els.adminBanner.classList.add("show");
 
-      function sanitizeUrl(url) {
-        var trimmed = String(url || '').trim();
-        if (!trimmed) return '';
-        if (trimmed.indexOf('//') === 0) return 'https:' + trimmed;
-        if (/^https?:\/\//i.test(trimmed)) return trimmed;
-        return '';
-      }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      function getCellVal(row, idx, preferFormatted) {
-        if (!row || !row.c || !row.c[idx]) return '';
-        var cell = row.c[idx];
-        if (preferFormatted && cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') {
-          return String(cell.f).trim();
-        }
-        if (cell.v !== null && cell.v !== undefined && String(cell.v).trim() !== '') {
-          return String(cell.v).trim();
-        }
-        if (cell.f !== null && cell.f !== undefined) {
-          return String(cell.f).trim();
-        }
-        return '';
-      }
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
 
-      function normalizeDateStr(raw) {
-        var s = String(raw || '').trim();
-        if (!s) return '';
-        var gvizMatch = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/);
-        if (gvizMatch) {
-          var y = gvizMatch[1];
-          var m = String(parseInt(gvizMatch[2], 10) + 1).padStart(2, '0');
-          var d = String(parseInt(gvizMatch[3], 10)).padStart(2, '0');
-          return y + '-' + m + '-' + d;
-        }
-        var stdMatch = s.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
-        if (stdMatch) {
-          return stdMatch[1] + '-' + String(parseInt(stdMatch[2], 10)).padStart(2, '0') + '-' + String(parseInt(stdMatch[3], 10)).padStart(2, '0');
-        }
-        return '';
-      }
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
 
-      function formatRelativeDate(dateStr) {
-        if (!dateStr) return '';
-        var parts = dateStr.split('-');
-        if (parts.length !== 3) return '';
-        var target = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-        if (isNaN(target.getTime())) return '';
-
-        var now = new Date();
-        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        var diffDays = Math.round((today.getTime() - target.getTime()) / 86400000);
-
-        if (diffDays === 0) return '오늘';
-        if (diffDays === 1) return '어제';
-        if (diffDays > 1 && diffDays <= 14) return diffDays + '일 전';
-        return parts[1] + '.' + parts[2];
-      }
-
-      function parseSheetResponse(data) {
-        if (!data || !data.table || !Array.isArray(data.table.rows)) {
-          return [];
-        }
-        var cols = (data.table.cols || []).map(function (c) {
-          return String((c && c.label) || '').trim();
-        });
-
-        function findColIndex(keywords, defaultIdx) {
-          for (var i = 0; i < cols.length; i++) {
-            for (var k = 0; k < keywords.length; k++) {
-              if (cols[i].indexOf(keywords[k]) !== -1) {
-                return i;
-              }
-            }
-          }
-          return defaultIdx;
-        }
-
-        var idxNum = findColIndex(['번호'], 0);
-        var idxCat = findColIndex(['카테고리'], 1);
-        var idxTitle = findColIndex(['상품명'], 2);
-        var idxSummary = findColIndex(['한줄평'], 3);
-        var idxPros = findColIndex(['장점'], 4);
-        var idxCons = findColIndex(['아쉬운점', '단점'], 5);
-        var idxCoupang = findColIndex(['쿠팡'], 6);
-        var idxToss = findColIndex(['토스'], 7);
-        var idxVisible = findColIndex(['노출'], 8);
-        var idxImage = findColIndex(['이미지', '썸네일', '사진'], 9);
-        var idxPrice = findColIndex(['가격', '금액'], 10);
-        var idxBadge = findColIndex(['배지', '태그', '라벨'], 11);
-        var idxDate = findColIndex(['등록일', '날짜', '게시일'], 12);
-
-        var parsedList = [];
-        var rows = data.table.rows;
-
-        for (var r = 0; r < rows.length; r++) {
-          var row = rows[r];
-          var title = getCellVal(row, idxTitle, false);
-          if (!title || title === '상품명') continue;
-
-          var visibleRaw = getCellVal(row, idxVisible, false).toUpperCase();
-          if (visibleRaw === 'N' || visibleRaw === '숨김' || visibleRaw === 'FALSE') {
-            continue;
-          }
-
-          parsedList.push({
-            number: normalizeNumber(getCellVal(row, idxNum, true), parsedList.length),
-            category: getCellVal(row, idxCat, false) || '추천템',
-            title: title,
-            summary: getCellVal(row, idxSummary, false),
-            pros: getCellVal(row, idxPros, false),
-            cons: getCellVal(row, idxCons, false),
-            coupangUrl: sanitizeUrl(getCellVal(row, idxCoupang, false)),
-            tossUrl: sanitizeUrl(getCellVal(row, idxToss, false)),
-            imageUrl: sanitizeUrl(getCellVal(row, idxImage, false)),
-            price: getCellVal(row, idxPrice, true),
-            badge: getCellVal(row, idxBadge, false),
-            date: normalizeDateStr(getCellVal(row, idxDate, true))
-          });
-        }
-
-        return parsedList;
-      }
-
-      function buildApiUrl(tqxExtra, withSheetName) {
-        var base = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq';
-        var tqx = tqxExtra ? 'out:json;' + tqxExtra : 'out:json';
-        var query = '?tqx=' + encodeURIComponent(tqx) + '&headers=1';
-        if (withSheetName) {
-          query += '&sheet=' + encodeURIComponent(SHEET_NAME);
-        }
-        return base + query;
-      }
-
-      function fetchSheetJson(withSheetName) {
-        return fetch(buildApiUrl('', withSheetName), {
-          method: 'GET',
-          cache: 'no-store'
-        }).then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
-        }).then(function (text) {
-          var start = text.indexOf('{');
-          var end = text.lastIndexOf('}');
-          if (start === -1 || end === -1 || end <= start) {
-            throw new Error('시트 응답 형식이 올바르지 않습니다.');
-          }
-          var obj = JSON.parse(text.slice(start, end + 1));
-          if (obj.status === 'error') {
-            throw new Error('시트 접근 권한 또는 탭 이름을 확인해 주세요.');
-          }
-          return obj;
-        });
-      }
-
-      function fetchSheetJsonp(withSheetName) {
-        return new Promise(function (resolve, reject) {
-          var cbName = 'gvizCallback_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-          var script = document.createElement('script');
-          var finished = false;
-
-          function cleanup() {
-            delete window[cbName];
-            if (script.parentNode) script.parentNode.removeChild(script);
-          }
-
-          var timer = setTimeout(function () {
-            if (!finished) {
-              finished = true;
-              cleanup();
-              reject(new Error('시트 응답 시간이 초과되었습니다.'));
-            }
-          }, 6000);
-
-          window[cbName] = function (data) {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              if (data && data.status === 'error') {
-                reject(new Error('시트 접근 권한을 확인해 주세요.'));
-              } else {
-                resolve(data);
-              }
-            }
-          };
-
-          script.onerror = function () {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              reject(new Error('구글 시트 연결에 실패했습니다.'));
-            }
-          };
-
-          script.src = buildApiUrl('responseHandler:' + cbName, withSheetName);
-          document.head.appendChild(script);
-        });
-      }
-
-      function loadItems() {
-        return fetchSheetJson(true)
-          .catch(function () { return fetchSheetJson(false); })
-          .catch(function () { return fetchSheetJsonp(true); })
-          .catch(function () { return fetchSheetJsonp(false); })
-          .then(function (data) {
-            var list = parseSheetResponse(data);
-            if (!list.length) {
-              throw new Error('시트에 표시할 상품 행이 없습니다.');
-            }
-            state.items = list;
-            state.isLive = true;
-            var imgCount = list.filter(function (x) { return Boolean(x.imageUrl); }).length;
-            state.statusNote = '시트 실시간 연동 완료 · 노출 ' + list.length + '개 (이미지 ' + imgCount + '개)';
-          })
-          .catch(function (err) {
-            state.items = FALLBACK_ITEMS.slice();
-            state.isLive = false;
-            state.statusNote = '기본 내장 상품 표시 중 (' + (err && err.message ? err.message : '공유 설정 확인 필요') + ')';
-          })
-          .finally(function () {
-            document.getElementById('loading-box').classList.add('hidden');
-            document.getElementById('product-grid').classList.remove('hidden');
-            renderAdminBanner();
-            renderMallBar();
-            renderCategoryBar();
-            renderProductGrid();
-            openItemFromHash();
-          });
-      }
-
-      function renderAdminBanner() {
-        if (!isAdminMode) return;
-        var mount = document.getElementById('admin-mount');
-        while (mount.firstChild) mount.removeChild(mount.firstChild);
-
-        var banner = document.createElement('div');
-        banner.className = 'bg-charcoal text-white px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs sm:rounded-t-[28px]';
-
-        var left = document.createElement('div');
-        left.className = 'flex items-center gap-2 min-w-0';
-
-        var dot = document.createElement('span');
-        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (state.isLive ? 'bg-emerald-400' : 'bg-amber-400');
-
-        var msg = document.createElement('span');
-        msg.className = 'truncate font-medium';
-        msg.textContent = state.statusNote;
-
-        left.appendChild(dot);
-        left.appendChild(msg);
-
-        var sheetLink = document.createElement('a');
-        sheetLink.href = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit';
-        sheetLink.target = '_blank';
-        sheetLink.rel = 'noopener noreferrer';
-        sheetLink.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold transition';
-        sheetLink.textContent = '시트 열기';
-
-        banner.appendChild(left);
-        banner.appendChild(sheetLink);
-        mount.appendChild(banner);
-      }
-
-      function renderMallBar() {
-        var bar = document.getElementById('mall-bar');
-        while (bar.firstChild) bar.removeChild(bar.firstChild);
-
-        var malls = [
-          { key: '전체', label: '전체 핫딜' },
-          { key: '쿠팡', label: '쿠팡' },
-          { key: '토스쇼핑', label: '토스쇼핑' }
-        ];
-
-        for (var i = 0; i < malls.length; i++) {
-          (function (m) {
-            var active = state.selectedMall === m.key;
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = m.label;
-
-            var activeClass = 'shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold transition ';
-            if (active) {
-              if (m.key === '토스쇼핑') {
-                activeClass += 'bg-toss text-white shadow-sm';
-              } else if (m.key === '쿠팡') {
-                activeClass += 'bg-terracotta text-white shadow-sm';
-              } else {
-                activeClass += 'bg-charcoal text-white shadow-sm';
-              }
-            } else {
-              activeClass += 'bg-canvas border border-borderLine text-stone-600 hover:border-stone-400';
-            }
-
-            btn.className = activeClass;
-            btn.addEventListener('click', function () {
-              state.selectedMall = m.key;
-              renderMallBar();
-              renderProductGrid();
-            });
-            bar.appendChild(btn);
-          })(malls[i]);
-        }
-      }
-
-      function renderCategoryBar() {
-        var bar = document.getElementById('category-bar');
-        while (bar.firstChild) bar.removeChild(bar.firstChild);
-
-        var categories = ['전체'];
-        for (var i = 0; i < state.items.length; i++) {
-          var cat = state.items[i].category;
-          if (cat && categories.indexOf(cat) === -1) {
-            categories.push(cat);
-          }
-        }
-
-        if (categories.indexOf(state.selectedCategory) === -1) {
-          state.selectedCategory = '전체';
-        }
-
-        for (var c = 0; c < categories.length; c++) {
-          (function (categoryName) {
-            var active = state.selectedCategory === categoryName;
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = categoryName;
-            btn.className = active
-              ? 'shrink-0 px-3 py-1 rounded-lg bg-stone-900/10 text-charcoal text-[12px] font-bold transition'
-              : 'shrink-0 px-3 py-1 rounded-lg text-stone-500 hover:text-charcoal hover:bg-stone-100 text-[12px] font-medium transition';
-
-            btn.addEventListener('click', function () {
-              state.selectedCategory = categoryName;
-              renderCategoryBar();
-              renderProductGrid();
-            });
-            bar.appendChild(btn);
-          })(categories[c]);
-        }
-      }
-
-      function getBadgeStyle(badgeText) {
-        var text = String(badgeText || '');
-        if (text.indexOf('토스') !== -1) {
-          return 'bg-toss text-white';
-        }
-        if (
-          text.indexOf('대박') !== -1 ||
-          text.indexOf('반값') !== -1 ||
-          text.indexOf('할인') !== -1 ||
-          text.indexOf('하루') !== -1
-        ) {
-          return 'bg-dealRed text-white';
-        }
-        if (text.indexOf('추천') !== -1 || text.indexOf('필수') !== -1) {
-          return 'bg-terracotta text-white';
-        }
-        return 'bg-charcoal/90 text-white';
-      }
-
-      function getMallInfo(item) {
-        if (item.tossUrl && item.coupangUrl) {
-          return { label: '쿠팡·토스', colorClass: 'text-stone-600' };
-        }
-        if (item.tossUrl) {
-          return { label: '토스쇼핑', colorClass: 'text-toss font-semibold' };
-        }
-        if (item.coupangUrl) {
-          return { label: '쿠팡', colorClass: 'text-terracotta font-semibold' };
-        }
-        return { label: '추천템', colorClass: 'text-stone-500' };
-      }
-
-      function buildThumbFallback(item) {
-        var wrap = document.createElement('div');
-        wrap.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200/70 p-4 text-center';
-
-        var badge = document.createElement('span');
-        badge.className = 'px-2.5 py-1 rounded-full bg-surface text-stone-600 text-[11px] font-bold shadow-sm';
-        badge.textContent = item.category;
-
-        var num = document.createElement('span');
-        num.className = 'mt-2 text-[22px] font-extrabold text-stone-400 tracking-tight';
-        num.textContent = '#' + item.number;
-
-        wrap.appendChild(badge);
-        wrap.appendChild(num);
-        return wrap;
-      }
-
-      function createProductImage(item, sizePx) {
-        var container = document.createElement('div');
-        container.className = 'w-full h-full relative bg-white flex items-center justify-center overflow-hidden';
-
-        if (!item.imageUrl) {
-          container.appendChild(buildThumbFallback(item));
-          return container;
-        }
-
-        var img = document.createElement('img');
-        img.src = item.imageUrl;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.referrerPolicy = 'no-referrer';
-        img.className = 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300';
-
-        // 1차 실패 시 wsrv.nl 프록시로 재시도, 2차 실패 시 기본 카드 표시
-        img.addEventListener('error', function () {
-          if (!img.dataset.proxied) {
-            img.dataset.proxied = '1';
-            var w = sizePx || 520;
-            img.src = 'https://wsrv.nl/?url=' + encodeURIComponent(item.imageUrl) + '&w=' + w + '&output=webp';
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
           } else {
-            while (container.firstChild) container.removeChild(container.firstChild);
-            container.appendChild(buildThumbFallback(item));
+            cell += ch;
           }
-        });
-
-        container.appendChild(img);
-        return container;
-      }
-
-      function createArrowSvg(cls) {
-        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('class', cls || 'w-3.5 h-3.5');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '2.4');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('stroke-linecap', 'round');
-        path.setAttribute('stroke-linejoin', 'round');
-        path.setAttribute('d', 'M7 17L17 7M17 7H8M17 7v9');
-        svg.appendChild(path);
-        return svg;
-      }
-
-      function getFilteredItems() {
-        var cleanQuery = state.query.trim().toLowerCase().replace(/^#/, '');
-
-        var list = state.items.filter(function (item) {
-          if (state.selectedMall === '쿠팡' && !item.coupangUrl) return false;
-          if (state.selectedMall === '토스쇼핑' && !item.tossUrl) return false;
-          if (state.selectedCategory !== '전체' && item.category !== state.selectedCategory) return false;
-
-          if (!cleanQuery) return true;
-          var numShort = String(parseInt(item.number, 10) || '');
-          var haystack = [
-            item.number.toLowerCase(),
-            numShort,
-            item.category.toLowerCase(),
-            item.title.toLowerCase(),
-            item.summary.toLowerCase(),
-            item.pros.toLowerCase(),
-            item.cons.toLowerCase(),
-            item.badge.toLowerCase(),
-            item.price.toLowerCase()
-          ].join(' ');
-          return haystack.indexOf(cleanQuery) !== -1;
-        });
-
-        return list.sort(function (a, b) {
-          var numA = parseInt(a.number, 10) || 0;
-          var numB = parseInt(b.number, 10) || 0;
-          if (state.sortOrder === 'latest') {
-            if (a.date && b.date && a.date !== b.date) {
-              return b.date.localeCompare(a.date);
-            }
-            return numB - numA;
-          }
-          return numA - numB;
-        });
-      }
-
-      function renderProductGrid() {
-        var gridEl = document.getElementById('product-grid');
-        var emptyEl = document.getElementById('empty-box');
-        var countEl = document.getElementById('result-count');
-
-        while (gridEl.firstChild) gridEl.removeChild(gridEl.firstChild);
-
-        var filtered = getFilteredItems();
-        countEl.textContent = '총 ' + filtered.length + '개 상품';
-
-        if (!filtered.length) {
-          gridEl.classList.add('hidden');
-          emptyEl.classList.remove('hidden');
-          return;
-        }
-
-        emptyEl.classList.add('hidden');
-        gridEl.classList.remove('hidden');
-
-        for (var i = 0; i < filtered.length; i++) {
-          (function (item, index) {
-            var card = document.createElement('article');
-            card.className = 'card-enter group cursor-pointer bg-surface rounded-2xl border border-borderLine/90 overflow-hidden shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-[0_6px_20px_rgba(28,25,23,0.08)] hover:border-stone-300 transition flex flex-col';
-            card.style.animationDelay = Math.min(index * 28, 220) + 'ms';
-            card.setAttribute('tabindex', '0');
-            card.setAttribute('role', 'button');
-
-            card.addEventListener('click', function () {
-              openDetailModal(item);
-            });
-            card.addEventListener('keydown', function (e) {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openDetailModal(item);
-              }
-            });
-
-            // 1. 1:1 정사각형 썸네일 영역
-            var thumbBox = document.createElement('div');
-            thumbBox.className = 'relative aspect-square w-full bg-white overflow-hidden border-b border-borderLine/60';
-            thumbBox.appendChild(createProductImage(item, 520));
-
-            // 좌상단 배지
-            if (item.badge) {
-              var badgeEl = document.createElement('span');
-              badgeEl.className = 'absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10.5px] font-extrabold tracking-tight shadow-sm ' + getBadgeStyle(item.badge);
-              badgeEl.textContent = item.badge;
-              thumbBox.appendChild(badgeEl);
-            }
-
-            // 우하단 번호 (#19)
-            var numPill = document.createElement('span');
-            numPill.className = 'absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-charcoal/75 backdrop-blur-sm text-white text-[10.5px] font-bold tracking-tight';
-            numPill.textContent = '#' + item.number;
-            thumbBox.appendChild(numPill);
-
-            card.appendChild(thumbBox);
-
-            // 2. 카드 하단 텍스트 영역 (지름알림 위계: 상품명 → 쇼핑몰·등록일 → 가격)
-            var body = document.createElement('div');
-            body.className = 'p-3 flex-1 flex flex-col';
-
-            var titleEl = document.createElement('h2');
-            titleEl.className = 'text-[13.5px] font-semibold text-charcoal leading-[1.35] line-clamp-2 min-h-[36px]';
-            titleEl.textContent = item.title;
-            body.appendChild(titleEl);
-
-            // 메타 정보 (쇼핑몰 · 등록일)
-            var metaRow = document.createElement('div');
-            metaRow.className = 'mt-1.5 flex items-center gap-1 text-[11px] text-stone-400 truncate';
-
-            var mallInfo = getMallInfo(item);
-            var mallSpan = document.createElement('span');
-            mallSpan.className = mallInfo.colorClass;
-            mallSpan.textContent = mallInfo.label;
-            metaRow.appendChild(mallSpan);
-
-            var relDate = formatRelativeDate(item.date);
-            if (relDate) {
-              var dotSpan = document.createElement('span');
-              dotSpan.textContent = '·';
-              metaRow.appendChild(dotSpan);
-
-              var dateSpan = document.createElement('span');
-              dateSpan.textContent = relDate;
-              metaRow.appendChild(dateSpan);
-            }
-
-            body.appendChild(metaRow);
-
-            // 가격 영역
-            var priceRow = document.createElement('div');
-            priceRow.className = 'mt-2 pt-0.5 flex items-center justify-between gap-1';
-
-            var priceText = item.price || '최저가 확인';
-            var hasNumber = /\d/.test(priceText);
-
-            var priceEl = document.createElement('span');
-            if (hasNumber) {
-              priceEl.className = 'text-[15.5px] font-extrabold tracking-tight text-charcoal';
-            } else {
-              priceEl.className = item.tossUrl && !item.coupangUrl
-                ? 'text-[13px] font-bold text-toss'
-                : 'text-[13px] font-bold text-terracotta';
-            }
-            priceEl.textContent = priceText;
-            priceRow.appendChild(priceEl);
-
-            var detailHint = document.createElement('span');
-            detailHint.className = 'text-[10.5px] font-medium text-stone-400 group-hover:text-charcoal transition shrink-0';
-            detailHint.textContent = '리뷰 ›';
-            priceRow.appendChild(detailHint);
-
-            body.appendChild(priceRow);
-            card.appendChild(body);
-            gridEl.appendChild(card);
-          })(filtered[i], i);
-        }
-      }
-
-      // 상세 바텀시트 열기
-      function openDetailModal(item) {
-        state.activeItem = item;
-        var modal = document.getElementById('detail-modal');
-        var badgesEl = document.getElementById('modal-badges');
-        var bodyEl = document.getElementById('modal-body');
-        var actionsEl = document.getElementById('modal-actions');
-
-        while (badgesEl.firstChild) badgesEl.removeChild(badgesEl.firstChild);
-        while (bodyEl.firstChild) bodyEl.removeChild(bodyEl.firstChild);
-        while (actionsEl.firstChild) actionsEl.removeChild(actionsEl.firstChild);
-
-        // 상단 배지들
-        var numChip = document.createElement('span');
-        numChip.className = 'px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[11.5px] font-extrabold';
-        numChip.textContent = '#' + item.number;
-        badgesEl.appendChild(numChip);
-
-        var catChip = document.createElement('span');
-        catChip.className = 'px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[11.5px] font-semibold';
-        catChip.textContent = item.category;
-        badgesEl.appendChild(catChip);
-
-        if (item.badge) {
-          var dealChip = document.createElement('span');
-          dealChip.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ' + getBadgeStyle(item.badge);
-          dealChip.textContent = item.badge;
-          badgesEl.appendChild(dealChip);
-        }
-
-        // 상품 요약 상단 (작은 정사각 썸네일 + 제목 + 가격)
-        var topBox = document.createElement('div');
-        topBox.className = 'flex items-start gap-3.5';
-
-        var imgWrap = document.createElement('div');
-        imgWrap.className = 'w-24 h-24 rounded-2xl border border-borderLine overflow-hidden shrink-0 bg-white';
-        imgWrap.appendChild(createProductImage(item, 360));
-        topBox.appendChild(imgWrap);
-
-        var infoWrap = document.createElement('div');
-        infoWrap.className = 'flex-1 min-w-0';
-
-        var titleEl = document.createElement('h3');
-        titleEl.className = 'text-[15.5px] font-bold text-charcoal leading-[1.35]';
-        titleEl.textContent = item.title;
-        infoWrap.appendChild(titleEl);
-
-        var priceEl = document.createElement('p');
-        var priceText = item.price || '최저가 확인';
-        priceEl.className = /\d/.test(priceText)
-          ? 'mt-1.5 text-[18px] font-extrabold text-charcoal tracking-tight'
-          : 'mt-1.5 text-[14.5px] font-bold text-terracotta';
-        priceEl.textContent = priceText;
-        infoWrap.appendChild(priceEl);
-
-        var subMeta = document.createElement('p');
-        subMeta.className = 'mt-1 text-[11px] text-stone-400';
-        var mallInfo = getMallInfo(item);
-        var rel = formatRelativeDate(item.date);
-        subMeta.textContent = mallInfo.label + (rel ? ' · ' + rel + ' 등록' : '') + ' · 가격 변동 가능';
-        infoWrap.appendChild(subMeta);
-
-        topBox.appendChild(infoWrap);
-        bodyEl.appendChild(topBox);
-
-        // 한줄평
-        if (item.summary) {
-          var summaryBox = document.createElement('div');
-          summaryBox.className = 'rounded-2xl bg-canvas border border-borderLine px-4 py-3';
-
-          var sumLabel = document.createElement('p');
-          sumLabel.className = 'text-[11px] font-bold text-stone-400 mb-1';
-          sumLabel.textContent = '계절생존템 한줄평';
-
-          var sumText = document.createElement('p');
-          sumText.className = 'text-[13.5px] font-medium text-charcoal leading-[1.55]';
-          sumText.textContent = item.summary;
-
-          summaryBox.appendChild(sumLabel);
-          summaryBox.appendChild(sumText);
-          bodyEl.appendChild(summaryBox);
-        }
-
-        // 장단점 비교
-        if (item.pros || item.cons) {
-          var compareBox = document.createElement('div');
-          compareBox.className = 'rounded-2xl bg-surface border border-borderLine p-4 space-y-3';
-
-          if (item.pros) {
-            var prosRow = document.createElement('div');
-            prosRow.className = 'flex items-start gap-2.5';
-
-            var prosTag = document.createElement('span');
-            prosTag.className = 'shrink-0 mt-0.5 px-2 py-0.5 rounded-md bg-emerald-100/90 text-emerald-800 text-[11px] font-bold';
-            prosTag.textContent = '좋았던 점';
-
-            var prosText = document.createElement('p');
-            prosText.className = 'text-[13px] text-stone-700 leading-[1.5]';
-            prosText.textContent = item.pros;
-
-            prosRow.appendChild(prosTag);
-            prosRow.appendChild(prosText);
-            compareBox.appendChild(prosRow);
-          }
-
-          if (item.cons) {
-            var consRow = document.createElement('div');
-            consRow.className = 'flex items-start gap-2.5';
-
-            var consTag = document.createElement('span');
-            consTag.className = 'shrink-0 mt-0.5 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-900 text-[11px] font-bold';
-            consTag.textContent = '아쉬운 점';
-
-            var consText = document.createElement('p');
-            consText.className = 'text-[13px] text-stone-700 leading-[1.5]';
-            consText.textContent = item.cons;
-
-            consRow.appendChild(consTag);
-            consRow.appendChild(consText);
-            compareBox.appendChild(consRow);
-          }
-
-          bodyEl.appendChild(compareBox);
-        }
-
-        // 하단 구매 버튼
-        var btnGroup = document.createElement('div');
-        btnGroup.className = 'flex flex-col sm:flex-row gap-2';
-
-        if (item.coupangUrl) {
-          var coupangBtn = document.createElement('a');
-          coupangBtn.href = item.coupangUrl;
-          coupangBtn.target = '_blank';
-          coupangBtn.rel = 'noopener noreferrer';
-          coupangBtn.className = 'flex-1 py-3.5 px-4 rounded-xl bg-charcoal hover:bg-stone-800 active:scale-[0.99] text-white text-[13.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-sm';
-
-          var cLabel = document.createElement('span');
-          cLabel.textContent = '쿠팡에서 가격 확인';
-          coupangBtn.appendChild(cLabel);
-          coupangBtn.appendChild(createArrowSvg('w-4 h-4'));
-          btnGroup.appendChild(coupangBtn);
-        }
-
-        if (item.tossUrl) {
-          var tossBtn = document.createElement('a');
-          tossBtn.href = item.tossUrl;
-          tossBtn.target = '_blank';
-          tossBtn.rel = 'noopener noreferrer';
-          tossBtn.className = item.coupangUrl
-            ? 'sm:shrink-0 py-3.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-toss border border-blue-200 text-[13.5px] font-bold flex items-center justify-center gap-1 transition'
-            : 'flex-1 py-3.5 px-4 rounded-xl bg-toss hover:bg-blue-700 active:scale-[0.99] text-white text-[13.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-sm';
-
-          var tLabel = document.createElement('span');
-          tLabel.textContent = '토스쇼핑 바로가기';
-          tossBtn.appendChild(tLabel);
-          tossBtn.appendChild(createArrowSvg('w-4 h-4'));
-          btnGroup.appendChild(tossBtn);
-        }
-
-        actionsEl.appendChild(btnGroup);
-
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeDetailModal() {
-        var modal = document.getElementById('detail-modal');
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-        state.activeItem = null;
-      }
-
-      function openItemFromHash() {
-        var hash = window.location.hash.replace(/^#/, '').trim();
-        if (!hash) return;
-        var norm = normalizeNumber(hash, 0);
-        for (var i = 0; i < state.items.length; i++) {
-          if (state.items[i].number === norm || String(parseInt(state.items[i].number, 10)) === hash) {
-            openDetailModal(state.items[i]);
-            break;
-          }
-        }
-      }
-
-      var toastTimer = null;
-      function showToast(message) {
-        var toast = document.getElementById('toast');
-        var toastText = document.getElementById('toast-text');
-        toastText.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-2');
-        }, 2000);
-      }
-
-      function copyToClipboard(text) {
-        if (!text) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('링크가 복사되었습니다');
-          }).catch(function () {
-            fallbackCopy(text);
-          });
         } else {
-          fallbackCopy(text);
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell.trim());
+            cell = "";
+          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(cell.trim());
+            if (row.some(v => v !== "")) rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
         }
       }
+      if (cell !== "" || row.length) {
+        row.push(cell.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+      }
+      return rows;
+    }
 
-      function fallbackCopy(text) {
-        var textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showToast('링크가 복사되었습니다');
-        } catch (e) {
-          showToast('링크 복사에 실패했습니다');
+    function parsePrice(val) {
+      const num = Number(String(val || "").replace(/[^0-9]/g, ""));
+      return isNaN(num) || num === 0 ? null : num;
+    }
+
+    function formatPrice(val) {
+      const num = parsePrice(val);
+      return num ? `${num.toLocaleString("ko-KR")}원` : (val || "가격 확인");
+    }
+
+    function isVisibleRow(val) {
+      const v = String(val || "").trim().toUpperCase();
+      if (!v) return true;
+      return !["N", "NO", "FALSE", "X", "숨김", "비노출", "0"].includes(v);
+    }
+
+    async function loadProducts() {
+      els.countText.textContent = "불러오는 중...";
+      els.productGrid.innerHTML = "";
+      els.stateBox.style.display = "none";
+
+      try {
+        const res = await fetch(`${CSV_URL}&_t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) throw new Error("시트에 등록된 상품 데이터가 없습니다.");
+
+        const headers = rows[0].map(h => h.replace(/\s+/g, ""));
+        const idx = (names) => {
+          for (const n of names) {
+            const found = headers.findIndex(h => h.includes(n));
+            if (found !== -1) return found;
+          }
+          return -1;
+        };
+
+        const col = {
+          num: idx(["번호"]),
+          category: idx(["카테고리"]),
+          name: idx(["상품명"]),
+          summary: idx(["한줄평"]),
+          pros: idx(["장점"]),
+          cons: idx(["아쉬운점", "단점"]),
+          coupang: idx(["쿠팡"]),
+          toss: idx(["토스"]),
+          visible: idx(["노출"]),
+          image: idx(["이미지"]),
+          price: idx(["가격"]),
+          badge: idx(["배지"]),
+          date: idx(["등록일"])
+        };
+
+        const rawItems = rows.slice(1).map((r, i) => ({
+          _row: i + 2,
+          num: col.num > -1 ? r[col.num] : String(i + 1).padStart(2, "0"),
+          category: (col.category > -1 ? r[col.category] : "") || "기타",
+          name: col.name > -1 ? r[col.name] : "",
+          summary: col.summary > -1 ? r[col.summary] : "",
+          pros: col.pros > -1 ? r[col.pros] : "",
+          cons: col.cons > -1 ? r[col.cons] : "",
+          coupang: col.coupang > -1 ? r[col.coupang] : "",
+          toss: col.toss > -1 ? r[col.toss] : "",
+          visible: col.visible > -1 ? isVisibleRow(r[col.visible]) : true,
+          image: col.image > -1 ? r[col.image] : "",
+          price: col.price > -1 ? r[col.price] : "",
+          badge: col.badge > -1 ? r[col.badge] : "",
+          date: col.date > -1 ? r[col.date] : ""
+        })).filter(item => item.name);
+
+        allProducts = rawItems.filter(item => item.visible);
+
+        if (isAdmin) {
+          els.adminDot.className = "status-dot ok";
+          els.adminText.textContent = `시트 연동 정상 · 전체 ${rawItems.length}건 중 노출 ${allProducts.length}건 (${new Date().toLocaleTimeString("ko-KR")})`;
         }
-        document.body.removeChild(textarea);
+
+        renderCategories();
+        renderProducts();
+        checkHashOrParamItem();
+      } catch (err) {
+        if (isAdmin) {
+          els.adminDot.className = "status-dot err";
+          els.adminText.textContent = `시트 연동 오류: ${err.message}`;
+        }
+        els.countText.textContent = "연동 오류";
+        els.stateBox.style.display = "block";
+        els.stateBox.innerHTML = `
+          <h3>상품 목록을 불러오지 못했습니다</h3>
+          <p>구글 시트 공유 설정(링크가 있는 모든 사용자 뷰어)과 시트 탭 이름을 확인해 주세요.</p>
+          <button class="reset-btn" onclick="loadProducts()">다시 시도</button>
+        `;
+      }
+    }
+
+    function renderCategories() {
+      const cats = ["전체", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      els.categoryBar.innerHTML = cats.map(cat => `
+        <button class="cat-chip ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+
+      els.categoryBar.querySelectorAll(".cat-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = allProducts.filter(p => {
+        const matchCat = activeCategory === "전체" || p.category === activeCategory;
+        const matchQuery = !q || [p.num, p.name, p.category, p.summary, p.pros, p.cons, p.badge]
+          .join(" ").toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (sortBy === "latest") {
+        list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || b._row - a._row);
+      } else if (sortBy === "num") {
+        list.sort((a, b) => (parseInt(a.num, 10) || 9999) - (parseInt(b.num, 10) || 9999));
+      } else if (sortBy === "priceAsc") {
+        list.sort((a, b) => (parsePrice(a.price) || 999999999) - (parsePrice(b.price) || 999999999));
       }
 
-      // 이벤트 연결
-      var searchInput = document.getElementById('search-input');
-      var searchClear = document.getElementById('search-clear');
-      var resetFilterBtn = document.getElementById('reset-filter-btn');
-      var sortBtn = document.getElementById('sort-btn');
-      var sortLabel = document.getElementById('sort-label');
-      var modalEl = document.getElementById('detail-modal');
-      var modalCloseBtn = document.getElementById('modal-close-btn');
-      var modalCopyBtn = document.getElementById('modal-copy-btn');
+      els.countText.innerHTML = `총 <strong>${list.length}</strong>개의 실속 살림 메모`;
 
-      searchInput.addEventListener('input', function (e) {
-        state.query = e.target.value;
-        searchClear.classList.toggle('hidden', state.query.length === 0);
-        renderProductGrid();
+      if (list.length === 0) {
+        els.productGrid.innerHTML = "";
+        els.stateBox.style.display = "block";
+        els.stateBox.innerHTML = `
+          <h3>일치하는 상품이 없습니다</h3>
+          <p>번호(01~20)나 다른 키워드로 다시 찾아보세요.</p>
+          <button class="reset-btn" id="resetAllBtn">전체 목록 보기</button>
+        `;
+        document.getElementById("resetAllBtn").addEventListener("click", () => {
+          searchQuery = "";
+          activeCategory = "전체";
+          els.searchInput.value = "";
+          els.searchClear.classList.remove("show");
+          renderCategories();
+          renderProducts();
+        });
+        return;
+      }
+
+      els.stateBox.style.display = "none";
+      els.productGrid.innerHTML = list.map((item, idx) => `
+        <article class="card" data-index="${idx}">
+          <div class="card-thumb">
+            ${item.image
+              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+              : `<div class="thumb-placeholder">silsok.memo</div>`}
+            ${item.num ? `<span class="badge-num">No.${escapeHtml(item.num)}</span>` : ""}
+            ${item.badge ? `<span class="badge-tag">${escapeHtml(item.badge)}</span>` : ""}
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${escapeHtml(item.category)}</span>
+            <h2 class="card-title">${escapeHtml(item.name)}</h2>
+            <div class="card-price">${escapeHtml(formatPrice(item.price))}</div>
+            ${item.summary ? `<div class="card-memo">${escapeHtml(item.summary)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      els.productGrid.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => openModal(list[Number(card.dataset.index)]));
+      });
+    }
+
+    function openModal(item) {
+      els.modalHeadTitle.textContent = `No.${item.num || "-"} · 실속살림메모 비교`;
+      els.modalContent.innerHTML = `
+        <div class="modal-top">
+          ${item.image ? `<img class="modal-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />` : ""}
+          <div>
+            <div class="modal-meta-cat">${escapeHtml(item.category)} ${item.badge ? `· ${escapeHtml(item.badge)}` : ""}</div>
+            <div class="modal-name">${escapeHtml(item.name)}</div>
+            <div class="modal-price">${escapeHtml(formatPrice(item.price))}</div>
+          </div>
+        </div>
+        ${item.summary ? `<div class="memo-block"><div class="memo-label">한줄 메모</div>${escapeHtml(item.summary)}</div>` : ""}
+        ${item.pros ? `<div class="pros-box"><div class="memo-label">좋았던 점</div>${escapeHtml(item.pros)}</div>` : ""}
+        ${item.cons ? `<div class="cons-box"><div class="memo-label">아쉬운 점 (구매 전 체크)</div>${escapeHtml(item.cons)}</div>` : ""}
+      `;
+
+      const buyBtns = [];
+      if (item.coupang) buyBtns.push(`<a class="btn-buy btn-coupang" href="${escapeHtml(item.coupang)}" target="_blank" rel="noopener">쿠팡 최저가 보기</a>`);
+      if (item.toss) buyBtns.push(`<a class="btn-buy btn-toss" href="${escapeHtml(item.toss)}" target="_blank" rel="noopener">토스쇼핑 보기</a>`);
+
+      els.modalActions.innerHTML = `
+        ${buyBtns.length ? `<div class="buy-row">${buyBtns.join("")}</div>` : ""}
+        <button class="btn-copy" id="copyItemLinkBtn" type="button">이 상품 메모 링크 복사</button>
+      `;
+
+      document.getElementById("copyItemLinkBtn").addEventListener("click", () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}?no=${encodeURIComponent(item.num || item.name)}`;
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("링크가 복사되었습니다"));
       });
 
-      searchClear.addEventListener('click', function () {
-        state.query = '';
-        searchInput.value = '';
-        searchClear.classList.add('hidden');
-        renderProductGrid();
-        searchInput.focus();
-      });
+      els.modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
 
-      resetFilterBtn.addEventListener('click', function () {
-        state.selectedMall = '전체';
-        state.selectedCategory = '전체';
-        state.query = '';
-        searchInput.value = '';
-        searchClear.classList.add('hidden');
-        renderMallBar();
-        renderCategoryBar();
-        renderProductGrid();
-      });
+    function closeModal() {
+      els.modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
 
-      sortBtn.addEventListener('click', function () {
-        state.sortOrder = state.sortOrder === 'latest' ? 'number' : 'latest';
-        sortLabel.textContent = state.sortOrder === 'latest' ? '최신순' : '번호순';
-        renderProductGrid();
-      });
+    function checkHashOrParamItem() {
+      const no = params.get("no");
+      if (!no) return;
+      const found = allProducts.find(p => String(p.num) === no || p.name === no);
+      if (found) openModal(found);
+    }
 
-      modalCloseBtn.addEventListener('click', closeDetailModal);
-      modalEl.addEventListener('click', function (e) {
-        if (e.target === modalEl) closeDetailModal();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && state.activeItem) closeDetailModal();
-      });
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      setTimeout(() => els.toast.classList.remove("show"), 2000);
+    }
 
-      modalCopyBtn.addEventListener('click', function () {
-        if (!state.activeItem) return;
-        var url = state.activeItem.coupangUrl || state.activeItem.tossUrl;
-        if (url) copyToClipboard(url);
-      });
+    els.searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      els.searchClear.classList.toggle("show", searchQuery.length > 0);
+      renderProducts();
+    });
+    els.searchClear.addEventListener("click", () => {
+      searchQuery = "";
+      els.searchInput.value = "";
+      els.searchClear.classList.remove("show");
+      renderProducts();
+    });
+    els.sortSelect.addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+    els.adminReloadBtn.addEventListener("click", loadProducts);
+    els.modalClose.addEventListener("click", closeModal);
+    els.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === els.modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
 
-      window.addEventListener('DOMContentLoaded', loadItems);
-    })();
+    loadProducts();
   </script>
 </body>
 </html>
